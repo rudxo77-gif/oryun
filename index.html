@@ -53,7 +53,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
     if (canPush && reg) {
       if (Notification.permission === 'granted') return subscribe();
       if (Notification.permission === 'default' && +(ls('bell_later') || 0) < Date.now())
-        show('🔔 새 글 알림을 받을까요?<small>게시판에 새 글이 올라오면 알려 드려요.</small>', true);
+        show('🔔 알림을 받을까요?<small>새 글과 주일 출석체크를 알려 드려요.</small>', true);
     } else if (ios && !standalone && !ls('bell_hint')) {
       show('🔔 알림을 받으려면<small>사파리 공유 버튼 → <b>홈 화면에 추가</b> 후 그 아이콘으로 열어 주세요.</small>', false);
     }
