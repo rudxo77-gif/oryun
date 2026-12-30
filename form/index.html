@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>오륜 중등 엘리야1부 학생 정보 신청서</title>
+<link rel="icon" href="../icon-192.png?v=3">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f7;color:#1c1c1e;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:28px 16px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header img{width:56px;height:56px;border-radius:14px}
+h1{font-size:23px;line-height:1.25;margin:0;letter-spacing:-.02em}
+header p,.note{margin:2px 0 0;color:#6e6e73;font-size:14px}
+section{background:#fff;border-radius:18px;padding:18px 16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 12px}
+.f{margin-bottom:16px}.f:last-child{margin-bottom:0}
+label.l,.l{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.l i{font-style:normal;color:#d70015}.l em{font-style:normal;font-weight:400;color:#6e6e73;font-size:13px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;min-height:50px;padding:12px 14px;border:1px solid #d1d1d6;border-radius:12px;background:#fff;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#6e6e73 50%),linear-gradient(135deg,#6e6e73 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus{outline:2px solid #007aff;outline-offset:0;border-color:#007aff}
+.bad input,.bad select,.bad .seg,.bad.ck{outline:2px solid #d70015;border-radius:12px}
+.seg{display:flex;gap:8px}.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid #d1d1d6;border-radius:12px;font-weight:600}
+.seg input:checked+span{background:#e5f1ff;border-color:#007aff;color:#0058b8}.seg input:focus-visible+span{outline:2px solid #007aff}
+.terms{background:#f2f2f7;border-radius:12px;padding:12px 14px;font-size:14px;color:#3a3a3c;margin-bottom:12px}
+.terms dl{margin:0}.terms dt{font-weight:700}.terms dd{margin:0 0 6px}.terms dd:last-child{margin:0}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;font-weight:600}
+.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#007aff}
+.ph{display:flex;gap:14px;align-items:center}.ph img{width:84px;height:84px;object-fit:cover;border-radius:16px;background:#f2f2f7}
+.ph label{position:relative;overflow:hidden;background:#e5f1ff;color:#0058b8;font-weight:700;padding:13px 18px;border-radius:12px}.ph label input{position:absolute;inset:0;opacity:0;font-size:60px}
+button.go{width:100%;min-height:56px;border:0;border-radius:16px;background:#0068d9;color:#fff;font:700 18px/1 inherit;font-family:inherit;font-size:18px}
+button.go:disabled{opacity:.55}
+#err{color:#d70015;font-weight:600;min-height:24px;margin:0 0 10px;text-align:center}
+.center{text-align:center;padding:44px 20px}.center h2{font-size:22px;margin-bottom:8px}.center button{margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../icon-192.png?v=3" alt=""><div><h1>학생 정보 신청서</h1><p>오륜교회 중등 엘리야1부</p></div></header>
+<section id="msg" class="center" role="status"><h2>신청서를 여는 중이에요…</h2></section>
+<form id="form" hidden novalidate autocomplete="on">
+<p class="note" style="margin:0 4px 14px"><b>보호자가 작성해 주세요.</b> 보내신 내용은 담당 선생님이 확인한 뒤 출석부에 등록돼요. <span id="until"></span></p>
+<section><h2>학생</h2>
+<div class="f" data-f="name"><label class="l" for="name">이름 <i>*</i></label><input type="text" id="name" maxlength="30" autocomplete="off"></div>
+<div class="f" data-f="birthday"><label class="l" for="birthday">생일 <i>*</i></label><input type="date" id="birthday" min="2005-01-01"></div>
+<div class="f" data-f="gender"><div class="l">성별 <i>*</i></div><div class="seg"><label><input type="radio" name="gender" value="남"><span>남</span></label><label><input type="radio" name="gender" value="여"><span>여</span></label></div></div>
+<div class="f" data-f="school"><label class="l" for="school">중학교 <i>*</i></label><input type="text" id="school" list="schools" maxlength="40" placeholder="예: 가나다중학교" autocomplete="off"><datalist id="schools"></datalist></div>
+<div class="f" data-f="schoolGrade"><div class="l"><span id="yr"></span>학년 <i>*</i></div><div class="seg"><label><input type="radio" name="schoolGrade" value="1"><span>1학년</span></label><label><input type="radio" name="schoolGrade" value="2"><span>2학년</span></label><label><input type="radio" name="schoolGrade" value="3"><span>3학년</span></label></div></div>
+<div class="f"><label class="l" for="cls">반 <em>모르면 그대로 두세요</em></label><select id="cls"><option value="">잘 모르겠어요</option></select></div>
+<div class="f" data-f="phone"><label class="l" for="phone">학생 연락처 <em>없으면 비워 두세요</em></label><input type="tel" id="phone" inputmode="numeric" maxlength="13" autocomplete="off"></div>
+</section>
+<section><h2>보호자</h2>
+<div class="f" data-f="signer"><label class="l" for="signer">보호자 이름 <i>*</i></label><input type="text" id="signer" maxlength="30" autocomplete="name"></div>
+<div class="f" data-f="parentRel"><label class="l" for="parentRel">학생과의 관계 <i>*</i></label><select id="parentRel"><option value="">골라 주세요</option><option>엄마</option><option>아빠</option><option>할머니</option><option>할아버지</option><option>그 밖의 보호자</option></select></div>
+<div class="f" data-f="parentPhone"><label class="l" for="parentPhone">보호자 연락처 <i>*</i></label><input type="tel" id="parentPhone" inputmode="numeric" maxlength="13" autocomplete="tel"></div>
+</section>
+<section><h2>선택 항목 <span class="note" style="font-weight:400">적지 않으셔도 돼요</span></h2>
+<div class="f"><label class="l" for="address">주소</label><input type="text" id="address" maxlength="150" autocomplete="street-address"></div>
+<div class="f"><label class="l" for="baptism">신급</label><select id="baptism"><option value="">선택 안 함</option><option>무급</option><option>학습</option><option>입교</option><option>유아세례</option><option>카톨릭 세례</option><option>잘 모름</option></select></div>
+<div class="f"><div class="l">학생 사진 <em>얼굴이 잘 보이는 사진 한 장</em></div><div class="ph"><img id="pv" alt="고른 사진" hidden><label>사진 고르기<input type="file" id="photo" accept="image/*" aria-label="학생 사진 고르기"></label><a href="#" id="pvx" hidden>지우기</a></div></div>
+</section>
+<section><h2>개인정보 수집 · 이용 동의</h2>
+<div class="terms"><dl>
+<dt>모으는 정보</dt><dd>(필수) 학생 이름, 생일, 성별, 학교, 학년 · 보호자 이름, 관계, 연락처<br>(선택) 학생 연락처, 반, 주소, 사진</dd>
+<dt>쓰는 곳</dt><dd>중등 엘리야1부 출석 관리, 반 배정, 보호자 연락</dd>
+<dt>보관 기간</dt><dd>학생이 중등부에서 활동하는 동안. 활동이 끝나거나 삭제를 요청하시면 지웁니다. 승인되지 않은 신청서는 60일이 지나면 지웁니다.</dd>
+<dt>보관하는 곳</dt><dd>교회 출석부 앱이 쓰는 온라인 저장 서비스(Supabase, 구글 드라이브)</dd>
+<dt>동의하지 않을 때</dt><dd>동의하지 않으실 수 있어요. 필수 항목에 동의하지 않으시면 이 신청서로는 등록할 수 없으니 담당 선생님께 말씀해 주세요.</dd></dl></div>
+<label class="ck" data-f="agree"><input type="checkbox" id="agree"><span>(필수) 학생의 보호자로서 위 내용에 동의합니다.</span></label>
+<div id="sens" hidden><div class="terms" style="margin-top:8px">신급은 신앙에 관한 민감한 정보라 따로 동의를 받아요. 신앙 지도에만 쓰고, 보관 기간은 위와 같아요. 동의하지 않으시면 신급을 ‘선택 안 함’으로 두시면 됩니다.</div>
+<label class="ck" data-f="agreeSensitive"><input type="checkbox" id="agreeSensitive"><span>(선택) 신급 정보를 모으고 쓰는 데 동의합니다.</span></label></div>
+</section>
+<p id="err" role="alert"></p>
+<button class="go" id="go">보내기</button>
+</form>
+</main>
+<script>
+(function () {
+  var SUPA = 'https://yuookibupcezsjhivckm.supabase.co', KEY = 'sb_publishable_gua5dEEqhKnvZalEAUDE5Q_v9YGo-3B', FORM = '2026-12-31';
+  var $ = function (i) { return document.getElementById(i); }, photo = '', year = 0;
+  function rpc(fn, a) {
+    return fetch(SUPA + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(a || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || '잠시 후 다시 해 주세요.'); return j; }); },
+        function () { throw new Error('인터넷 연결을 확인해 주세요.'); });
+  }
+  function msg(t, b, again) {
+    $('msg').hidden = false; $('form').hidden = true; $('msg').textContent = '';
+    var h = document.createElement('h2'), p = document.createElement('p'); h.textContent = t; p.textContent = b || ''; p.className = 'note';
+    $('msg').append(h, p);
+    if (again) { var x = document.createElement('button'); x.className = 'go'; x.textContent = again; x.onclick = function () { location.reload(); }; $('msg').append(x); }
+    window.scrollTo(0, 0);
+  }
+  function radio(n) { var e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : ''; }
+  function phone(v) {
+    var d = v.replace(/\D/g, '').slice(0, 11);
+    if (/^02/.test(d)) return d.length <= 5 ? d.replace(/^(02)(\d+)/, '$1-$2') : d.slice(0, d.length > 10 ? 10 : d.length).replace(/^(02)(\d{3,4})(\d{4})$|^(02)(\d{3})(\d+)$/, function (m, a, b, c, e, f, g) { return a ? a + '-' + b + '-' + c : e + '-' + f + '-' + g; });
+    return d.length <= 3 ? d : d.length <= 7 ? d.slice(0, 3) + '-' + d.slice(3) : d.length === 10 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  ['phone', 'parentPhone'].forEach(function (i) { $(i).oninput = function () { this.value = phone(this.value); }; });
+  $('baptism').onchange = function () { $('sens').hidden = !this.value; if (!this.value) $('agreeSensitive').checked = false; };
+  $('birthday').onchange = function () {
+    var g = year - Number(this.value.slice(0, 4)) - 12;
+    if (g >= 1 && g <= 3 && !radio('schoolGrade')) document.querySelector('input[name=schoolGrade][value="' + g + '"]').checked = true;
+  };
+  function setPhoto(u) { photo = u; $('pv').hidden = $('pvx').hidden = !u; if (u) $('pv').src = u; else $('photo').value = ''; }
+  $('pvx').onclick = function (e) { e.preventDefault(); setPhoto(''); };
+  $('photo').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      var side = Math.min(800, Math.max(im.width, im.height)), q = .85, o = '';
+      for (var i = 0; i < 12; i++) {
+        var k = side / Math.max(im.width, im.height), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        o = c.toDataURL('image/jpeg', q); if (o.length < 400000) break;
+        if (q > .6) q -= .1; else side = Math.round(side * .8);
+      }
+      URL.revokeObjectURL(u); setPhoto(o);
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); setPhoto(''); $('err').textContent = '이 사진은 읽지 못했어요. 다른 사진을 골라 주세요.'; };
+    im.src = u;
+  };
+  $('form').addEventListener('input', function (e) { var x = e.target.closest('.bad'); if (x) { x.classList.remove('bad'); $('err').textContent = ''; } });
+  $('form').onsubmit = function (e) {
+    e.preventDefault();
+    var d = { form: FORM, gender: radio('gender'), schoolGrade: radio('schoolGrade'), agree: $('agree').checked, agreeSensitive: $('agreeSensitive').checked };
+    ['name', 'birthday', 'school', 'cls', 'phone', 'signer', 'parentRel', 'parentPhone', 'address', 'baptism'].forEach(function (k) { d[k] = $(k).value.trim(); });
+    var ok = function (v) { return /^0\d{8,10}$/.test(v.replace(/\D/g, '')); };
+    var need = { name: '학생 이름', birthday: '생일', gender: '성별', school: '중학교', schoolGrade: '학년', signer: '보호자 이름', parentRel: '학생과의 관계', parentPhone: '보호자 연락처', agree: '개인정보 동의' };
+    var bad = Object.keys(need).filter(function (k) { return !d[k]; });
+    if (d.phone && !ok(d.phone)) { bad.push('phone'); need.phone = '학생 연락처'; }
+    if (d.parentPhone && !ok(d.parentPhone)) bad.push('parentPhone');
+    if (d.baptism && !d.agreeSensitive) { bad.push('agreeSensitive'); need.agreeSensitive = '신급 정보 동의'; }
+    document.querySelectorAll('[data-f]').forEach(function (x) { x.classList.toggle('bad', bad.indexOf(x.dataset.f) >= 0); });
+    if (bad.length) {
+      $('err').textContent = need[bad[0]] + (bad.length > 1 ? ' 외 ' + (bad.length - 1) + '곳을' : ' 칸을') + ' 확인해 주세요.';
+      var t = document.querySelector('[data-f="' + bad[0] + '"]'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = t.querySelector('input,select'); if (i) i.focus({ preventScroll: true });
+      return;
+    }
+    $('err').textContent = ''; $('go').disabled = true; $('go').textContent = '보내는 중…';
+    rpc('api_apply_submit', { p_data: d, p_photo: photo }).then(function () {
+      $('form').reset(); setPhoto('');
+      msg('✅ 잘 받았어요', '담당 선생님이 확인한 뒤 등록할게요. 감사합니다.', '다른 학생도 작성하기');
+    }).catch(function (x) { $('err').textContent = x.message; $('go').disabled = false; $('go').textContent = '보내기'; });
+  };
+  rpc('api_apply_info').then(function (r) {
+    if (!r.open) return msg('지금은 신청 기간이 아니에요', '담당 선생님께 문의해 주세요.');
+    year = r.year; $('yr').textContent = year + '년 '; $('until').textContent = r.until ? '(' + Number(r.until.slice(5, 7)) + '월 ' + Number(r.until.slice(8)) + '일까지 받아요)' : '';
+    r.classes.forEach(function (c) { $('cls').add(new Option(c, c)); });
+    r.schools.forEach(function (s) { var o = document.createElement('option'); o.value = s; $('schools').append(o); });
+    var n = new Date(); $('birthday').max = n.getFullYear() + '-12-31';
+    $('msg').hidden = true; $('form').hidden = false;
+  }).catch(function (x) { msg('신청서를 열지 못했어요', x.message, '다시 열기'); });
+})();
+</script>
+</body>
+</html>
