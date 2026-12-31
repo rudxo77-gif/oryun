@@ -80,6 +80,8 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
     if (m.type === 'oryun-token') {
       if (!m.token && token) { var ep = ls('bell_ep'); if (ep) rpc('api_push_unsubscribe', { p_endpoint: ep }); }
       token = m.token || null; offer();
+    } else if (m.type === 'oryun-reload') {   // 앱 업데이트: 전체 새로고침
+      location.reload();
     } else if (m.type === 'oryun-unread' && navigator.setAppBadge) {
       (m.n ? navigator.setAppBadge(m.n) : navigator.clearAppBadge()).catch(function () { });
     }
