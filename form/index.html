@@ -23,6 +23,8 @@ label.l,.l{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 input[type=text],input[type=tel],input[type=date],select{width:100%;min-height:50px;padding:12px 14px;border:1px solid #d1d1d6;border-radius:12px;background:#fff;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,#6e6e73 50%),linear-gradient(135deg,#6e6e73 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
 input:focus,select:focus{outline:2px solid #007aff;outline-offset:0;border-color:#007aff}
+[data-f].bad #adh{color:#d70015;font-weight:600}
+.bad>.l::after{content:' 확인해 주세요';color:#d70015;font-size:13px}
 .bad input,.bad select,.bad .seg,.bad.ck{outline:2px solid #d70015;border-radius:12px}
 .seg{display:flex;gap:8px}.seg label{flex:1;position:relative}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
@@ -60,22 +62,22 @@ button.go:disabled{opacity:.55}
 <div class="f" data-f="signer"><label class="l" for="signer">보호자 이름 <i>*</i></label><input type="text" id="signer" maxlength="30" autocomplete="name"></div>
 <div class="f" data-f="parentRel"><label class="l" for="parentRel">학생과의 관계 <i>*</i></label><select id="parentRel"><option value="">골라 주세요</option><option>엄마</option><option>아빠</option><option>할머니</option><option>할아버지</option><option>그 밖의 보호자</option></select></div>
 <div class="f" data-f="parentPhone"><label class="l" for="parentPhone">보호자 연락처 <i>*</i></label><input type="tel" id="parentPhone" inputmode="numeric" maxlength="13" autocomplete="tel"></div>
+<div class="f" data-f="address"><label class="l" for="address">학생이 사는 집 주소 <i>*</i></label><input type="text" id="address" maxlength="150" autocomplete="street-address" placeholder="서울 송파구 올림픽로 10, 101동 202호" aria-describedby="adh"><p class="note" id="adh">시·군·구부터 도로 이름과 번호까지 적어 주세요.</p></div>
 </section>
 <section><h2>선택 항목 <span class="note" style="font-weight:400">적지 않으셔도 돼요</span></h2>
-<div class="f"><label class="l" for="address">주소</label><input type="text" id="address" maxlength="150" autocomplete="street-address"></div>
 <div class="f"><label class="l" for="baptism">신급</label><select id="baptism"><option value="">선택 안 함</option><option>무급</option><option>학습</option><option>입교</option><option>유아세례</option><option>카톨릭 세례</option><option>잘 모름</option></select></div>
 <div class="f"><div class="l">학생 사진 <em>얼굴이 잘 보이는 사진 한 장</em></div><div class="ph"><img id="pv" alt="고른 사진" hidden><label>사진 고르기<input type="file" id="photo" accept="image/*" aria-label="학생 사진 고르기"></label><a href="#" id="pvx" hidden>지우기</a></div></div>
 </section>
 <section><h2>개인정보 수집 · 이용 동의</h2>
 <div class="terms"><dl>
-<dt>모으는 정보</dt><dd>(필수) 학생 이름, 생일, 성별, 학교, 학년 · 보호자 이름, 관계, 연락처<br>(선택) 학생 연락처, 반, 주소, 사진</dd>
+<dt>모으는 정보</dt><dd>(필수) 학생 이름, 생일, 성별, 학교, 학년, 주소 · 보호자 이름, 관계, 연락처<br>(선택) 학생 연락처, 반, 사진</dd>
 <dt>쓰는 곳</dt><dd>중등 엘리야1부 출석 관리, 반 배정, 보호자 연락</dd>
 <dt>보관 기간</dt><dd>학생이 중등부에서 활동하는 동안. 활동이 끝나거나 삭제를 요청하시면 지웁니다. 승인되지 않은 신청서는 60일이 지나면 지웁니다.</dd>
 <dt>보관하는 곳</dt><dd>교회 출석부 앱이 쓰는 온라인 저장 서비스(Supabase, 구글 드라이브)</dd>
 <dt>동의하지 않을 때</dt><dd>동의하지 않으실 수 있어요. 필수 항목에 동의하지 않으시면 이 신청서로는 등록할 수 없으니 담당 선생님께 말씀해 주세요.</dd></dl></div>
 <label class="ck" data-f="agree"><input type="checkbox" id="agree"><span>(필수) 학생의 보호자로서 위 내용에 동의합니다.</span></label>
-<div id="sens" hidden><div class="terms" style="margin-top:8px">신급은 신앙에 관한 민감한 정보라 따로 동의를 받아요. 신앙 지도에만 쓰고, 보관 기간은 위와 같아요. 동의하지 않으시면 신급을 ‘선택 안 함’으로 두시면 됩니다.</div>
-<label class="ck" data-f="agreeSensitive"><input type="checkbox" id="agreeSensitive"><span>(선택) 신급 정보를 모으고 쓰는 데 동의합니다.</span></label></div>
+<div id="sens" hidden><div class="terms" style="margin-top:8px">신급은 신앙에 관한 민감한 정보라 따로 동의를 받아요. 신앙 지도에만 쓰고, 보관 기간은 위와 같아요. 체크하지 않으셔도 신청할 수 있고, 그때는 신급만 빼고 보내요.</div>
+<label class="ck"><input type="checkbox" id="agreeSensitive"><span>(선택) 신급 정보를 모으고 쓰는 데 동의합니다.</span></label></div>
 </section>
 <p id="err" role="alert"></p>
 <button class="go" id="go">보내기</button>
@@ -83,7 +85,7 @@ button.go:disabled{opacity:.55}
 </main>
 <script>
 (function () {
-  var SUPA = 'https://yuookibupcezsjhivckm.supabase.co', KEY = 'sb_publishable_gua5dEEqhKnvZalEAUDE5Q_v9YGo-3B', FORM = '2026-12-31';
+  var SUPA = 'https://yuookibupcezsjhivckm.supabase.co', KEY = 'sb_publishable_gua5dEEqhKnvZalEAUDE5Q_v9YGo-3B', FORM = '2026-12-31b';
   var $ = function (i) { return document.getElementById(i); }, photo = '', year = 0;
   function rpc(fn, a) {
     return fetch(SUPA + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(a || {}) })
@@ -104,6 +106,7 @@ button.go:disabled{opacity:.55}
     return d.length <= 3 ? d : d.length <= 7 ? d.slice(0, 3) + '-' + d.slice(3) : d.length === 10 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
   }
   ['phone', 'parentPhone'].forEach(function (i) { $(i).oninput = function () { this.value = phone(this.value); }; });
+  function addrOk(v) { return /[가-힣](시|군|구)/.test(v) && /([가-힣][가-힣0-9·.]*(로|길)|[가-힣]\d*(동|읍|면|리|가))\s*(지하\s*|산\s*)?\d/.test(v); }
   $('baptism').onchange = function () { $('sens').hidden = !this.value; if (!this.value) $('agreeSensitive').checked = false; };
   $('birthday').onchange = function () {
     var g = year - Number(this.value.slice(0, 4)) - 12;
@@ -134,21 +137,22 @@ button.go:disabled{opacity:.55}
     var d = { form: FORM, gender: radio('gender'), schoolGrade: radio('schoolGrade'), agree: $('agree').checked, agreeSensitive: $('agreeSensitive').checked };
     ['name', 'birthday', 'school', 'cls', 'phone', 'signer', 'parentRel', 'parentPhone', 'address', 'baptism'].forEach(function (k) { d[k] = $(k).value.trim(); });
     var ok = function (v) { return /^0\d{8,10}$/.test(v.replace(/\D/g, '')); };
-    var need = { name: '학생 이름', birthday: '생일', gender: '성별', school: '중학교', schoolGrade: '학년', signer: '보호자 이름', parentRel: '학생과의 관계', parentPhone: '보호자 연락처', agree: '개인정보 동의' };
+    var need = { name: '학생 이름', birthday: '생일', gender: '성별', school: '중학교', schoolGrade: '학년', signer: '보호자 이름', parentRel: '학생과의 관계', parentPhone: '보호자 연락처', address: '주소', agree: '개인정보 동의' };
     var bad = Object.keys(need).filter(function (k) { return !d[k]; });
     if (d.phone && !ok(d.phone)) { bad.push('phone'); need.phone = '학생 연락처'; }
     if (d.parentPhone && !ok(d.parentPhone)) bad.push('parentPhone');
-    if (d.baptism && !d.agreeSensitive) { bad.push('agreeSensitive'); need.agreeSensitive = '신급 정보 동의'; }
+    if (d.address && !addrOk(d.address)) bad.push('address');
+    var dropped = d.baptism && !d.agreeSensitive; if (dropped) d.baptism = '';   // 신급 동의는 선택
     document.querySelectorAll('[data-f]').forEach(function (x) { x.classList.toggle('bad', bad.indexOf(x.dataset.f) >= 0); });
     if (bad.length) {
-      $('err').textContent = need[bad[0]] + (bad.length > 1 ? ' 외 ' + (bad.length - 1) + '곳을' : ' 칸을') + ' 확인해 주세요.';
+      $('err').textContent = bad.length === 1 && bad[0] === 'address' && d.address ? '주소를 다시 확인해 주세요. 예: 서울 송파구 올림픽로 10' : need[bad[0]] + (bad.length > 1 ? ' 외 ' + (bad.length - 1) + '곳을' : ' 칸을') + ' 확인해 주세요.';
       var t = document.querySelector('[data-f="' + bad[0] + '"]'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); var i = t.querySelector('input,select'); if (i) i.focus({ preventScroll: true });
       return;
     }
     $('err').textContent = ''; $('go').disabled = true; $('go').textContent = '보내는 중…';
     rpc('api_apply_submit', { p_data: d, p_photo: photo }).then(function () {
       $('form').reset(); setPhoto('');
-      msg('✅ 잘 받았어요', '담당 선생님이 확인한 뒤 등록할게요. 감사합니다.', '다른 학생도 작성하기');
+      msg('✅ 잘 받았어요', '담당 선생님이 확인한 뒤 등록할게요. 감사합니다.' + (dropped ? ' 신급은 동의하지 않으셔서 빼고 보냈어요.' : ''), '다른 학생도 작성하기');
     }).catch(function (x) { $('err').textContent = x.message; $('go').disabled = false; $('go').textContent = '보내기'; });
   };
   rpc('api_apply_info').then(function (r) {
