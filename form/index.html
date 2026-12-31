@@ -32,6 +32,7 @@ input:focus,select:focus{outline:2px solid #007aff;outline-offset:0;border-color
 .seg input:checked+span{background:#e5f1ff;border-color:#007aff;color:#0058b8}.seg input:focus-visible+span{outline:2px solid #007aff}
 .terms{background:#f2f2f7;border-radius:12px;padding:12px 14px;font-size:14px;color:#3a3a3c;margin-bottom:12px}
 .terms dl{margin:0}.terms dt{font-weight:700}.terms dd{margin:0 0 6px}.terms dd:last-child{margin:0}
+.cl{background:#e5f1ff;color:#0058b8;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 16px}
 .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;font-weight:600}
 .ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#007aff}
 .ph{display:flex;gap:14px;align-items:center}.ph img{width:84px;height:84px;object-fit:cover;border-radius:16px;background:#f2f2f7}
@@ -50,6 +51,7 @@ button.go:disabled{opacity:.55}
 <form id="form" hidden novalidate autocomplete="on">
 <p class="note" style="margin:0 4px 14px"><b>보호자가 작성해 주세요.</b> 보내신 내용은 담당 선생님이 확인한 뒤 출석부에 등록돼요. <span id="until"></span></p>
 <section><h2>학생</h2>
+<p class="cl" id="clsmsg" hidden></p>
 <div class="f" data-f="name"><label class="l" for="name">이름 <i>*</i></label><input type="text" id="name" maxlength="30" autocomplete="off"></div>
 <div class="f" data-f="birthday"><label class="l" for="birthday">생일 <i>*</i></label><input type="date" id="birthday" min="2005-01-01"></div>
 <div class="f" data-f="gender"><div class="l">성별 <i>*</i></div><div class="seg"><label><input type="radio" name="gender" value="남"><span>남</span></label><label><input type="radio" name="gender" value="여"><span>여</span></label></div></div>
@@ -159,6 +161,12 @@ button.go:disabled{opacity:.55}
     if (!r.open) return msg('지금은 신청 기간이 아니에요', '담당 선생님께 문의해 주세요.');
     year = r.year; $('yr').textContent = year + '년 '; $('until').textContent = r.until ? '(' + Number(r.until.slice(5, 7)) + '월 ' + Number(r.until.slice(8)) + '일까지 받아요)' : '';
     r.classes.forEach(function (c) { $('cls').add(new Option(c, c)); });
+    var q = (new URLSearchParams(location.search).get('c') || '').replace(/^(\d+)-(\d+)$/, '$1학년 $2반');   // 담임이 보낸 링크: 반을 미리 고름
+    if (q && r.classes.indexOf(q) >= 0) {
+      Array.prototype.forEach.call($('cls').options, function (o) { o.defaultSelected = o.value === q; }); $('cls').value = q;
+      $('clsmsg').textContent = '학생은 ' + q + '입니다.'; $('clsmsg').hidden = false;
+      $('cls').onchange = function () { $('clsmsg').hidden = this.value !== q; };
+    }
     r.schools.forEach(function (s) { var o = document.createElement('option'); o.value = s; $('schools').append(o); });
     var n = new Date(); $('birthday').max = n.getFullYear() + '-12-31';
     $('msg').hidden = true; $('form').hidden = false;
